@@ -1,0 +1,199 @@
+/* Reset e regras globais compartilhadas por todas as telas */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--superficie-3);
+}
+
+body {
+  max-width: var(--largura-app);
+  margin: 0 auto;
+  min-height: 100dvh;
+  background-color: var(--superficie-2);
+  color: var(--tinta-1);
+  font-family: var(--fonte);
+  font-size: var(--txt-md);
+  line-height: 1.45;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+#app {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(var(--altura-menu) + var(--espaco-5));
+  min-width: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--cor-primaria);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+svg.lucide {
+  flex: 0 0 20px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+.oculto {
+  position: absolute;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+  padding: 0;
+  margin: -1px;
+}
+
+/* ---------- Estrutura padrão de cada tela ---------- */
+.tela {
+  padding: var(--espaco-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-5);
+  min-width: 0;
+}
+
+.tela__titulo {
+  font-size: var(--txt-xl);
+  font-weight: 700;
+}
+
+.tela__secao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  min-width: 0;
+}
+
+.tela__secao-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espaco-2);
+}
+
+.tela__subtitulo {
+  font-size: var(--txt-md);
+  font-weight: 700;
+}
+
+.apoio {
+  font-size: var(--txt-sm);
+  color: var(--tinta-2);
+}
+
+/* ---------- Cartões e listas ---------- */
+.cartao {
+  background-color: var(--superficie-1);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-m);
+  padding: var(--espaco-3);
+  min-width: 0;
+}
+
+.lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  min-width: 0;
+}
+
+/* ---------- Botões ---------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+  min-height: 44px;
+  padding: var(--espaco-2) var(--espaco-4);
+  border-radius: var(--raio-p);
+  border: 1px solid var(--borda);
+  background-color: var(--superficie-1);
+  color: var(--tinta-1);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.botao--destaque {
+  background-color: var(--cor-destaque);
+  border-color: var(--cor-destaque);
+  color: var(--cor-sobre-cor);
+}
+
+.botao--destaque:hover {
+  background-color: var(--cor-destaque-escura);
+}
+
+.botao--primario {
+  background-color: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+  color: var(--cor-sobre-cor);
+}
+
+.botao--largo {
+  align-self: stretch;
+  min-height: 48px;
+}
+
+.botao:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- Avisos de cache/offline ---------- */
+.aviso-cache {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-2);
+  padding: var(--espaco-3);
+  border-radius: var(--raio-p);
+  background-color: var(--estado-alerta-fundo);
+  color: var(--estado-alerta-tinta);
+  font-size: var(--txt-sm);
+  font-weight: 600;
+}
+
+.aviso-cache__texto {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  flex: 1 1 auto;
+  min-width: 0;
+}

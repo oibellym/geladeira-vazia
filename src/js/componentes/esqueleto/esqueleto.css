@@ -1,0 +1,42 @@
+.esqueleto {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+}
+
+.esqueleto__foto {
+  flex: 0 0 60px;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--raio-p);
+  background-color: var(--superficie-3);
+  animation: pulsar 1.2s ease-in-out infinite;
+}
+
+.esqueleto__linhas {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  min-width: 0;
+}
+
+.esqueleto__linha {
+  min-height: 14px;
+  align-self: stretch;
+  border-radius: var(--espaco-1);
+  background-color: var(--superficie-3);
+  animation: pulsar 1.2s ease-in-out infinite;
+}
+
+.esqueleto__linha--curta {
+  margin-right: 35%;
+}
+
+@keyframes pulsar {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}

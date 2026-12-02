@@ -1,0 +1,48 @@
+.detalhe__capa {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+}
+
+.detalhe__foto {
+  align-self: stretch;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--raio-p);
+  background-color: var(--superficie-3);
+}
+
+.detalhe__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+}
+
+.detalhe__titulo {
+  font-size: var(--txt-xl);
+  font-weight: 700;
+}
+
+.detalhe__ingredientes {
+  gap: var(--espaco-2);
+}
+
+.detalhe__ingrediente {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--espaco-2);
+  padding-bottom: var(--espaco-2);
+  border-bottom: 1px solid var(--borda);
+}
+
+.detalhe__ingrediente:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.detalhe__preparo {
+  white-space: pre-line;
+  font-size: var(--txt-md);
+  color: var(--tinta-1);
+}

@@ -1,0 +1,126 @@
+.inicio__marca {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  color: var(--cor-primaria);
+  font-weight: 700;
+  font-size: var(--txt-md);
+}
+
+.inicio__bloco-busca {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+}
+
+.inicio__pergunta {
+  font-size: var(--txt-2xl);
+  font-weight: 700;
+}
+
+.inicio__form {
+  display: flex;
+  align-items: stretch;
+  gap: var(--espaco-2);
+}
+
+.inicio__campo {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  min-height: 48px;
+  padding: 0 var(--espaco-3);
+  background-color: var(--superficie-1);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-p);
+  color: var(--tinta-2);
+}
+
+.inicio__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tinta-1);
+  outline: none;
+}
+
+.inicio__ir {
+  flex: 0 0 48px;
+  padding: 0;
+}
+
+.inicio__btn-camera {
+  align-self: stretch;
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+.inicio__foto-cartao {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+}
+
+.inicio__foto-thumb {
+  flex: 0 0 76px;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--raio-p);
+  border: 1px solid var(--borda);
+}
+
+.inicio__foto-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.inicio__foto-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-1);
+}
+
+.inicio__foto-titulo {
+  font-weight: 700;
+  font-size: var(--txt-md);
+}
+
+.inicio__chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+}
+
+.inicio__chip-item {
+  flex: 0 0 auto;
+  display: flex;
+}
+
+.inicio__chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: var(--espaco-1) var(--espaco-3);
+  border-radius: var(--raio-pilula);
+  background-color: var(--superficie-1);
+  border: 1px solid var(--borda);
+  color: var(--tinta-1);
+  font-size: var(--txt-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.inicio__chip:hover {
+  background-color: var(--cor-primaria-fundo);
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}

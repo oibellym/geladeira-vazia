@@ -1,0 +1,24 @@
+.sobre__topo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+}
+
+.sobre__bloco {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-2);
+}
+
+.sobre__url {
+  font-size: var(--txt-xs);
+  color: var(--cor-primaria);
+  word-break: break-all;
+}
+
+.sobre__horario {
+  font-size: var(--txt-lg);
+  font-weight: 700;
+  color: var(--cor-primaria);
+}

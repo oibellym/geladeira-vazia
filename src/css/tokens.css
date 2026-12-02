@@ -1,0 +1,53 @@
+/* Tokens do Geladeira Vazia.
+   Nenhuma cor ou espaçamento solto entra nos arquivos das telas: tudo vem daqui. */
+
+:root {
+  /* Cores principais (proporção 60 / 30 / 10) */
+  --cor-primaria: #1e6b52;        /* verde-alecrim: navegação, links, botões secundários */
+  --cor-primaria-fundo: #e4f1ec;  /* fundo suave de chips e seleção */
+  --cor-destaque: #d94e28;        /* terracota: ação principal (1 vez por tela) */
+  --cor-destaque-escura: #b83d1c;
+  --cor-sobre-cor: #ffffff;
+
+  /* Tintas e bordas */
+  --tinta-1: #1c2420;             /* texto principal */
+  --tinta-2: #526059;             /* texto secundário e apoio */
+  --borda: #dde3e0;               /* bordas e divisórias */
+
+  /* Superfícies */
+  --superficie-1: #ffffff;        /* cartões */
+  --superficie-2: #f6f7f5;        /* fundo das páginas */
+  --superficie-3: #e7ece9;        /* esqueletos de carregamento */
+
+  /* Estados: par tinta + fundo lavado */
+  --estado-ok-tinta: #1d6b3a;
+  --estado-ok-fundo: #e3f3e8;
+  --estado-alerta-tinta: #8a5a00;
+  --estado-alerta-fundo: #fbf0d9;
+  --estado-erro-tinta: #9b1c1c;
+  --estado-erro-fundo: #fbe7e7;
+
+  /* Tipografia */
+  --fonte: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --txt-2xl: 1.5rem;              /* 24px - pergunta principal */
+  --txt-xl: 1.1875rem;            /* 19px - título de tela */
+  --txt-lg: 1rem;                 /* 16px - nome da receita */
+  --txt-md: 0.9375rem;            /* 15px - corpo padrão */
+  --txt-sm: 0.8125rem;            /* 13px - textos de apoio */
+  --txt-xs: 0.75rem;              /* 12px - rótulos e menu */
+
+  /* Grade de 4px */
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-5: 24px;
+  --espaco-6: 32px;
+
+  /* Forma e medidas globais */
+  --raio-p: 8px;
+  --raio-m: 12px;
+  --raio-pilula: 999px;
+  --largura-app: 360px;
+  --altura-menu: 64px;
+}

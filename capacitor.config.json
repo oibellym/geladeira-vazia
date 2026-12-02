@@ -1,0 +1,10 @@
+{
+  "appId": "com.fatecmc.geladeiravazia",
+  "appName": "Geladeira Vazia",
+  "webDir": "dist",
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false
+    }
+  }
+}

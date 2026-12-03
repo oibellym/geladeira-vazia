@@ -13,5 +13,5 @@ const mapaderotas = [
   resultados,
   detalhe,
 ]
-
+// Exportado para o main.js (roteador) e para a navbar
 export { mapaderotas }

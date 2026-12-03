@@ -1,10 +1,15 @@
+// Estilos da tela
 import './sobre.css'
+// Constantes da API (link da documentação e URL base) e leitura do cache
 import { LINK_DOCUMENTACAO_API, URL_BASE_API } from '../../servicos/api.js'
 import { obterUltimaAtualizacao } from '../../servicos/cache.js'
+
+// escapar evita injeção de HTML ao exibir textos dinâmicos
 import { escapar } from '../../util/formatos.js'
 
 // Tela 5: Sobre — origem dos dados, link oficial da API e hora da última atualização.
 function sobre(app) {
+  // Dados da última busca salva no cache (ou null se nunca buscou nada)
   const atualizacao = obterUltimaAtualizacao()
 
   app.innerHTML = `
@@ -37,6 +42,7 @@ function sobre(app) {
         <h2 class="tela__subtitulo">Última atualização do cache</h2>
         <p class="sobre__horario">
           ${
+            // Sem cache ainda: mostra uma mensagem em vez de um horário vazio
             atualizacao
               ? `Dados atualizados às ${escapar(atualizacao.horario)}`
               : 'Nenhuma busca realizada ainda neste aparelho.'
@@ -58,10 +64,10 @@ function sobre(app) {
       </article>
     </section>`
 }
-
+// Objeto de rota lido pelo mapaderotas
 export default {
   url: '#/sobre',
-  label: 'Sobre',
+  label: 'Sobre', // texto da aba na navbar
   icon: 'info',
   pagina: sobre,
 }

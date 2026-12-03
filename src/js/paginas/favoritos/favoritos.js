@@ -1,19 +1,22 @@
+// Estilos da tela e ícones do Lucide
 import './favoritos.css'
 import { createIcons, icons } from 'lucide'
+// Serviço de favoritos (localStorage) e componente de estado vazio
 import { lerFavoritos, removerFavorito } from '../../servicos/favoritos.js'
 import { estadoBloco } from '../../componentes/estado/estado.js'
+// escapar evita injeção de HTML ao exibir dados salvos
 import { escapar } from '../../util/formatos.js'
 
 // Tela 4: Favoritos — receitas guardadas localmente no aparelho (localStorage).
 function favoritos(app) {
   const salvos = lerFavoritos()
-
+  // Título e descrição, reaproveitados nos dois estados (vazio e com lista)
   const cabecalhoTela = `
     <header class="favoritos__topo">
       <h1 class="tela__titulo">Favoritos</h1>
       <p class="apoio">Receitas salvas neste aparelho para consultar quando quiser.</p>
     </header>`
-
+  // Estado vazio: nenhuma receita salva, com atalho para a busca
   if (salvos.length === 0) {
     app.innerHTML = `
       <section class="tela favoritos">
@@ -29,7 +32,7 @@ function favoritos(app) {
       </section>`
     return
   }
-
+  // Estado com dados: lista de cartões, um por receita salva
   app.innerHTML = `
     <section class="tela favoritos">
       ${cabecalhoTela}
@@ -65,19 +68,21 @@ function favoritos(app) {
           .join('')}
       </ul>
     </section>`
-
+  // Um listener por botão de lixeira (os botões só existem depois do innerHTML acima)
   document.querySelectorAll('[data-remover]').forEach(botao => {
     botao.addEventListener('click', () => {
       removerFavorito(botao.dataset.remover)
+      // Redesenha a tela já sem o item removido (cai no estado vazio se era o último)
       favoritos(app)
+      // Os ícones novos precisam ser recriados, pois o main.js só faz isso na troca de rota
       createIcons({ icons })
     })
   })
 }
-
+// Objeto de rota lido pelo mapaderotas
 export default {
   url: '#/favoritos',
-  label: 'Favoritos',
+  label: 'Favoritos',   // texto da aba na navbar
   icon: 'bookmark',
   pagina: favoritos,
 }

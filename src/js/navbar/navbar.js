@@ -3,12 +3,14 @@ import './navbar.css'
 // Menu inferior gerado dinamicamente a partir do mapa de rotas.
 // Apenas rotas com label preenchido aparecem aqui.
 function navbar(rotas, rotaAtiva) {
+// Container fixo do index.html; o conteúdo é refeito a cada troca de página
   const elemento = document.getElementById('navbar')
   elemento.innerHTML = `
     <nav class="navbar" aria-label="Menu principal">
       <ul class="navbar__lista">
         ${rotas
           .filter(rota => rota.label !== '')
+          // Monta um item de menu para cada rota visível
           .map(
             rota => `
             <li class="navbar__item">
@@ -24,5 +26,5 @@ function navbar(rotas, rotaAtiva) {
       </ul>
     </nav>`
 }
-
+// Exportado para o main.js chamar a cada renderização
 export { navbar }

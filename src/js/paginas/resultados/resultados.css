@@ -1,9 +1,12 @@
+/* Container vertical que agrupa a contagem de receitas e a barra de filtro/ordenação. */
+
 .resultados__controles {
   display: flex;
   flex-direction: column;
   gap: var(--espaco-2);
 }
 
+/* Linha responsiva com quebra automática para filtro textual e botões de ordenação. */
 .resultados__linha-ordem {
   display: flex;
   flex-wrap: wrap;
@@ -11,6 +14,7 @@
   gap: var(--espaco-2);
 }
 
+/* Caixa de filtro que cresce para ocupar o espaço disponível sem estourar em telas estreitas. */
 .resultados__filtro {
   flex: 1 1 160px;
   min-width: 0;
@@ -25,6 +29,7 @@
   color: var(--tinta-2);
 }
 
+/* Campo de texto interno sem borda própria, herdando o visual do container .resultados__filtro. */
 .resultados__filtro-input {
   flex: 1 1 auto;
   min-width: 0;
@@ -35,12 +40,14 @@
   outline: none;
 }
 
+/* Agrupamento horizontal dos botões de ordenação (principais, a-z, z-a). */
 .resultados__botoes-ordem {
   flex: 0 0 auto;
   display: flex;
   gap: var(--espaco-1);
 }
 
+/* Estilo base de cada botão de ordenação com área de toque acessível. */
 .resultados__ordem {
   flex: 0 0 auto;
   min-height: 40px;
@@ -54,16 +61,19 @@
   cursor: pointer;
 }
 
+/* Destaque visual aplicado ao critério de ordenação selecionado no momento. */
 .resultados__ordem--ativo {
   background-color: var(--cor-primaria-fundo);
   border-color: var(--cor-primaria);
   color: var(--cor-primaria);
 }
 
+/* Item de lista em flex que permite o cartão iterno ocupar toda a largura. */
 .resultados__item {
   display: flex;
 }
 
+/* Cartão clicável que alinha miniatura à esquerda e informações da receita à direita. */
 .resultados__cartao {
   flex: 1 1 auto;
   display: flex;
@@ -73,10 +83,12 @@
   color: var(--tinta-1);
 }
 
+
 .resultados__cartao:hover {
   border-color: var(--cor-primaria);
 }
 
+/* Moldura quadrada fixa com corte de excesso para miniatura da receita. */
 .resultados__thumb {
   flex: 0 0 68px;
   display: block;
@@ -86,12 +98,14 @@
   background-color: var(--superficie-3);
 }
 
+/* Preenche a miniatura mantendo a proporção sem distorcer a imagem. */
 .resultados__foto {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
+/* Coluna de texto com min-width: 0 para permitir truncamento/quebra limpa em telas pequenas. */
 .resultados__info {
   flex: 1 1 auto;
   min-width: 0;
@@ -100,11 +114,13 @@
   gap: var(--espaco-1);
 }
 
+/* Título principal da receita no cartão */
 .resultados__nome {
   font-size: var(--txt-lg);
   font-weight: 700;
 }
 
+/* Chamada de ação secundária indicando navegação para os detalhes */
 .resultados__cta {
   font-size: var(--txt-sm);
   font-weight: 700;

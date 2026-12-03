@@ -7,7 +7,7 @@ import { estadoBloco } from '../../componentes/estado/estado.js'
 import { escapar, normalizarTexto } from '../../util/formatos.js'
 import { saiuDaTela } from '../../util/tela.js'
 
-// Tela 2: Resultados — lista de receitas da API com ordenação e filtro local
+// Tela de resultados: busca receitas pelo ingrediente, trata os estados (vazio, erro, cache) e controla a listagem.
 async function resultados(app, parametros) {
   const ingrediente = (parametros.get('ingrediente') || '').trim()
   const topo = cabecalho({
@@ -31,8 +31,8 @@ async function resultados(app, parametros) {
     return
   }
 
-  // Estado 1: Carregando
   app.innerHTML = `${topo}<section class="tela">${esqueleto(4)}</section>`
+  // Guarda a rota atual para evitar sobrescrever a tela se o usuário navegar antes da resposta chegar.
 
   const endereco = window.location.hash
   let resposta
@@ -66,6 +66,7 @@ async function resultados(app, parametros) {
   const { receitas, doCache, horario, termoApi } = resposta
 
   // Estado 4: Vazio (API respondeu sem receitas para o ingrediente)
+
   if (receitas.length === 0) {
     app.innerHTML = `
       ${topo}
@@ -83,6 +84,7 @@ async function resultados(app, parametros) {
   }
 
   // Estado normal ou exibindo cache offline com aviso de horário
+
   renderizarLista(app, topo, {
     receitas,
     doCache,
@@ -94,6 +96,8 @@ async function resultados(app, parametros) {
     recarregar: () => resultados(app, parametros),
   })
 }
+
+// Renderiza a lista com filtro local e ordenação sem refazer requisição na API.
 
 function renderizarLista(app, topo, estado) {
   const { receitas, doCache, horario, ingrediente, ordem, filtro, recarregar } = estado
@@ -212,6 +216,7 @@ function renderizarLista(app, topo, estado) {
     btnCache.addEventListener('click', recarregar)
   }
 
+  // Reaplica foco e posição do cursor após renderizar de novo a tela ao digitar no filtro.
   const inputFiltro = document.getElementById('input-filtro-lista')
   inputFiltro.addEventListener('input', evento => {
     const pos = evento.target.selectionStart

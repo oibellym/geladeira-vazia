@@ -1,18 +1,23 @@
+// Estilos da tela e ícones do Lucide
 import './detalhe.css'
 import { createIcons, icons } from 'lucide'
+// Serviços: API TheMealDB e favoritos (salvos no aparelho)
 import { buscarDetalheReceita } from '../../servicos/api.js'
 import { estaNosFavoritos, alternarFavorito } from '../../servicos/favoritos.js'
+// Componentes reutilizáveis de interface
 import { cabecalho } from '../../componentes/cabecalho/cabecalho.js'
 import { esqueleto } from '../../componentes/esqueleto/esqueleto.js'
 import { estadoBloco, mostrarAvisoInline } from '../../componentes/estado/estado.js'
+// Utilitários: escapar evita injeção de HTML; saiuDaTela detecta troca de rota
 import { escapar } from '../../util/formatos.js'
 import { saiuDaTela } from '../../util/tela.js'
 
 // Tela 3: Detalhe — recebe o id pela rota (#/detalhe/52772) e sobrevive ao F5.
+// O main.js converte o id do caminho em parâmetro, por isso lemos via parametros.get
 async function detalhe(app, parametros) {
   const id = (parametros.get('id') || '').trim()
   const topo = cabecalho({ titulo: 'Receita', voltar: '#/inicio' })
-
+  // Estado vazio: acessou #/detalhe sem informar a receita
   if (!id) {
     app.innerHTML = `
       ${topo}
@@ -31,14 +36,14 @@ async function detalhe(app, parametros) {
 
   // Estado 1: Carregando
   app.innerHTML = `${topo}<section class="tela">${esqueleto(3)}</section>`
-
+  // Guarda o endereço atual para saber, depois do await, se o usuário já saiu da tela
   const endereco = window.location.hash
   let resposta
   try {
     resposta = await buscarDetalheReceita(id)
   } catch (erro) {
     if (saiuDaTela(endereco)) return
-
+    // Estado de erro: diferencia falta de internet de falha da API
     const tipo = erro.tipo === 'sem-internet' ? 'sem-internet' : 'erro'
     const titulo =
       tipo === 'sem-internet' ? 'Sem conexão com a internet' : 'Erro ao carregar a receita'
@@ -54,14 +59,14 @@ async function detalhe(app, parametros) {
           textoBotao: 'Tentar de novo',
         })}
       </section>`
-
+    // Tentar de novo = executar a tela inteira outra vez
     const btnTentar = document.getElementById('btn-tentar-novamente')
     if (btnTentar) {
       btnTentar.addEventListener('click', () => detalhe(app, parametros))
     }
     return
   }
-
+  // Mesma proteção do catch, agora para o caso de sucesso
   if (saiuDaTela(endereco)) return
 
   const { receita, doCache, horario } = resposta
@@ -82,9 +87,9 @@ async function detalhe(app, parametros) {
       </section>`
     return
   }
-
+  // Define se o botão começa como "Salvar" ou "Remover"
   const salva = estaNosFavoritos(receita.id)
-
+  // Estado de sucesso: agora o cabeçalho usa o nome da receita
   app.innerHTML = `
     ${cabecalho({ titulo: receita.nome, voltar: '#/inicio' })}
     <section class="tela detalhe">
@@ -146,7 +151,7 @@ async function detalhe(app, parametros) {
   if (btnCache) {
     btnCache.addEventListener('click', () => detalhe(app, parametros))
   }
-
+  // Salva ou remove a receita e atualiza o botão sem redesenhar a tela toda
   document.getElementById('btn-favoritar').addEventListener('click', evento => {
     const botao = evento.currentTarget
     const ficouSalva = alternarFavorito(receita)
@@ -163,11 +168,11 @@ async function detalhe(app, parametros) {
     )
   })
 }
-
+// Objeto de rota lido pelo mapaderotas
 export default {
   url: '#/detalhe',
-  label: '',
+  label: '',    // vazio: não aparece como aba na navbar
   icon: 'utensils',
-  aba: '#/inicio',
+  aba: '#/inicio',  // aba que fica destacada enquanto esta tela está aberta
   pagina: detalhe,
 }
